@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; form-action 'none'">
+<title>سجل العيادة</title>
+<meta name="theme-color" content="#5b1a46">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f7f4f6;--paper:#fff;--ink:#1d1419;--mute:#6d5f67;--line:#ddd2d9;--plum:#5b1a46;--soft:#f4e8f0;--red:#b83822;--c1:#5b1a46;--c2:#2f6f8f;--c3:#c4402a;--c4:#956408}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d98a1c;outline-offset:2px}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+header{background:var(--plum);color:#fff;padding:16px 16px 0}
+.in,main{max-width:900px;margin:0 auto}
+main{padding:16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:24px;line-height:1.3}
+.hd p{margin:0;color:#ecd8e4;font-size:14px}
+.lock{border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:10px;min-height:44px;padding:6px 16px}
+.tot{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0}
+.tot b{font-size:21px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:4px}
+nav button{flex:1 0 auto;border:0;background:transparent;color:#ecd8e4;padding:10px 14px;min-height:46px;border-radius:10px 10px 0 0;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--plum)}
+.warn{background:#fff0d6;color:#6b3c00;padding:10px 16px}
+.warn .in{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:19px;color:var(--plum)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:14px}
+label.f,.lb{display:block;font-weight:600;font-size:15px}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:4px;border:1px solid #a8979f;background:#fff;border-radius:9px;padding:10px 12px;min-height:48px;font-size:17px;font-weight:400}
+.lb{margin:14px 0 6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0;inset:0}
+.pills span{display:flex;align-items:center;min-height:46px;padding:6px 16px;border:1px solid #a8979f;border-radius:9px;background:#fff}
+.pills input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600}
+.pills label:focus-within span{outline:3px solid #d98a1c;outline-offset:2px}
+.btn{border:1px solid var(--plum);background:#fff;color:var(--plum);border-radius:10px;padding:8px 18px;min-height:46px;font-weight:600}
+.pri{background:var(--plum);color:#fff}
+.bad{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.err{color:var(--red);font-weight:600}
+.old{background:var(--soft);border-radius:10px;padding:12px;margin-bottom:14px}
+.old>div{padding:8px 0}.old>div+div{border-top:1px solid var(--line)}
+.old .row{margin-top:6px}
+.old .btn[aria-pressed=true]{background:var(--plum);color:#fff}
+.mute{color:var(--mute);font-size:14.5px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{padding:9px 8px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);white-space:nowrap}
+tfoot td{font-weight:700;background:var(--soft)}
+td .btn{min-height:40px;padding:2px 12px}
+.tag{border-radius:6px;padding:2px 9px;font-size:14px;color:#fff;white-space:nowrap}
+.first{background:var(--c1)}.follow{background:var(--c2)}.surgery{background:var(--c3)}.renew{background:var(--c4)}
+.br{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
+.br i{display:block;height:18px;border-radius:4px;background:var(--plum)}
+.dxc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dialog{border:0;border-radius:14px;padding:20px;width:calc(100% - 24px);max-width:560px;color:var(--ink);background:#fff}
+dialog.sm{max-width:380px}
+dialog::backdrop{background:#140a1080}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.vis{border-top:1px solid var(--line);padding:14px 0}.vis p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tst{background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:8px}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ph button{border:1px solid var(--line);padding:0;border-radius:8px;overflow:hidden;width:92px;height:92px;background:#fff}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#fileG{max-width:760px}#imgG{max-width:none;width:100%;height:100%;max-height:100%;padding:0;border-radius:0;background:#111}
+#imgG .sc{overflow:auto;height:calc(100% - 66px)}#imgG img{width:100%;height:100%;object-fit:contain;display:block}#imgG img.z{width:auto;height:auto;max-width:none}#imgG .row{margin:0;padding:10px}
+#rxOut{position:fixed;top:0;left:0;width:148mm;height:209mm;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;direction:ltr;color:#000;line-height:1.35}
+#rxOut>div{position:absolute}
+#rxOut .c{white-space:nowrap;transform:translateY(-50%)}
+#rxOut .ar{direction:rtl;text-align:right}
+#rxOut .m{left:14mm;width:120mm;text-align:left}#rxOut .m div{unicode-bidi:plaintext;overflow-wrap:anywhere;margin-bottom:.45em}
+@page{size:A5 portrait;margin:0}
+@media print{html,body{background:#fff;margin:0;height:auto}body>*{display:none!important}body>#rxOut{display:block!important;visibility:visible;position:relative;z-index:0}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}.kp .card{margin:0}.kp h2{font-size:16px;margin:0}.kp b{display:block;font-size:26px;line-height:1.4}
+#v-print{max-width:560px;text-align:center}#v-print .big{font-size:24px;font-weight:700;direction:ltr}
+#toast{position:fixed;bottom:24px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;text-align:center;visibility:hidden;z-index:9}
+#toast.on{visibility:visible}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="hd"><div><h1>سجل العيادة</h1><p id="who">واجهة السكرتارية</p></div><button class="lock" id="lock" hidden>دخول الطبيبة</button></div>
+  <div class="tot" id="tot"></div>
+  <nav role="tablist" id="nav" hidden>
+    <button role="tab" data-v="reg">التسجيل</button><button role="tab" data-v="dx"><span>التشخيص</span> <span id="pendN"></span></button><button role="tab" data-v="st">الوارد والإحصائيات</button><button role="tab" data-v="rec">السجل</button><button role="tab" data-v="set">الإعدادات</button>
+  </nav>
+</div></header>
+<div class="warn" id="warn" hidden><div class="in"><span id="warnT"></span></div></div>
+
+<main id="v-login" hidden><section class="card"><h2>سجل العيادة</h2><p id="lgT"></p><div class="row" id="lgB"><button class="btn pri" data-k="sec">السكرتيرة</button><button class="btn pri" data-k="doc">الطبيبة</button></div><div class="row" id="lgN" hidden><button class="btn" data-k="setup">تجهيز العيادة أول مرة</button></div></section></main>
+<main id="v-reg" hidden>
+  <form class="card" id="f" novalidate autocomplete="off">
+    <h2 id="fT">تسجيل زيارة</h2>
+    <div class="g">
+      <label class="f">رقم الهاتف<input id="phone" type="tel" inputmode="numeric" maxlength="16" placeholder="07XXXXXXXXX" dir="ltr"></label>
+      <label class="f">الاسم *<input id="name" type="text"></label>
+    </div>
+    <div class="old" id="old" hidden></div>
+    <div class="lb" style="margin-top:0">نوع الزيارة *</div>
+    <div class="pills" id="types" style="margin-bottom:14px"></div>
+    <div class="g">
+      <label class="f">العمر<input id="age" type="text" inputmode="numeric" maxlength="3"></label>
+      <label class="f">الجنس<select id="sex"><option value="">اختاري</option><option value="F">أنثى</option><option value="M">ذكر</option></select></label>
+      <label class="f">السكن<input id="residence" type="text" list="places"></label>
+    </div>
+    <div class="g">
+      <label class="f">المبلغ المستلم (د.ع)<input id="amount" type="text" inputmode="numeric"></label>
+      <label class="f" id="dateB">التاريخ *<input id="date" type="date"></label>
+    </div>
+    <label class="f">ملاحظات<input id="notes" type="text"></label>
+    <p class="mute" id="seq" style="margin:12px 0 0"></p>
+    <div class="row"><button class="btn pri" id="sv" type="submit" style="flex:1">حفظ الزيارة</button><button class="btn" id="clr" type="button">مسح الحقول</button></div>
+    <div class="err" id="msg" role="alert"></div>
+    <datalist id="places"><option value="مركز البصرة"><option value="الزبير"><option value="أبو الخصيب"><option value="شط العرب"><option value="القرنة"><option value="المدينة"><option value="الهارثة"><option value="الدير"><option value="الفاو"><option value="سفوان"><option value="أم قصر"><option value="محافظة أخرى"></datalist>
+  </form>
+  <section class="card"><h2 id="dayT"></h2><div class="scroll" id="day"></div></section>
+</main>
+
+<main id="v-dx" hidden><section class="card"><label class="f">اليوم<input type="date" id="dxDay"></label><div id="dxL"></div></section></main>
+
+<main id="v-st" hidden>
+  <div class="kp" id="kp"></div>
+  <section class="card"><div class="g" style="margin:0">
+    <label class="f">الفترة<select id="per"><option value="10">يوم</option><option value="7" selected>شهر</option><option value="4">سنة</option></select></label>
+    <label class="f">التاريخ (أي يوم ضمن الفترة)<input type="date" id="pD"></label>
+  </div></section>
+  <section class="card"><h2 id="stT"></h2><div class="scroll" id="stB"></div></section>
+  <section class="card"><h2>التشخيصات</h2><div id="stD"></div></section>
+  <section class="card"><h2>السكن</h2><div id="stR"></div></section>
+</main>
+
+<main id="v-rec" hidden><section class="card">
+  <div class="g"><label class="f">بحث<input id="q" type="text" placeholder="الاسم أو الهاتف أو التشخيص"></label><label class="f">السنة<select id="rY"></select></label></div>
+  <div class="scroll" id="rec"></div></section></main>
+
+<main id="v-set" hidden>
+  <section class="card"><h2>كلمات المرور</h2><p class="mute" id="secT"></p><div class="row"><button class="btn" id="secB">كلمة مرور السكرتيرة</button><button class="btn" id="pinB">تغيير كلمة مروري</button></div></section>
+  <section class="card"><h2>النسخة الاحتياطية</h2><p>البيانات محفوظة مشفّرة على الإنترنت وعلى هذا التاب. احفظي أسبوعياً «السجل الكامل بالأسماء» من القسم التالي في مكان آمن، فهو غير مشفّر. صور التقارير لا تدخل فيه.</p></section>
+  <section class="card"><h2>تصدير إلى Excel</h2><p>ملف البحث بلا أسماء ولا هواتف ولا صور ولا نصوص التقارير، ولكل مريض رمز ثابت يربط زياراته. راجعي حقل «تشخيص آخر» قبل مشاركته.</p>
+    <label class="f" style="max-width:220px">السنة<select id="xY"></select></label>
+    <div class="row"><button class="btn pri" id="xR">ملف البحث</button><button class="btn" id="xF">السجل الكامل بالأسماء</button></div></section>
+  <section class="card"><h2>الوصفة المطبوعة</h2><div class="g"><label class="f">ورق الراجيتة (A5)<select id="rxH"><option value="0">مطبوع عليه اسم العيادة</option><option value="1">أبيض، اطبعي الاسم</option></select></label><label class="f">طباعة التشخيص على الوصفة<select id="rxD"><option value="1">نعم</option><option value="0">لا</option></select></label></div>
+    <p class="mute">المواضع مضبوطة على راجيتة العيادة. إذا انزاحت الطباعة، صحّحيها هنا بالملمتر.</p>
+    <div class="g"><label class="f">إزاحة رأسية<select id="rxY"></select></label><label class="f">إزاحة أفقية<select id="rxX"></select></label></div>
+    <div class="row"><button class="btn" id="rxTest">طباعة ورقة تجربة</button></div><div class="lb">الوصفات الجاهزة</div><div id="rxL"></div></section>
+  <section class="card"><h2>بدء العمل الفعلي</h2><p>بعد انتهاء التجربة، امسحي السجلات التجريبية ليبدأ التسلسل من 1.</p>
+    <div class="row"><button class="btn bad" id="wipe">مسح كل السجلات</button></div></section>
+</main>
+
+<dialog id="dxG"><form method="dialog" id="dxF">
+  <h2 id="dxW"></h2><div class="mute" id="dxM"></div>
+  <div class="lb">التشخيص *</div><div class="pills" id="dxP"></div>
+  <div id="hemB"><div class="lb">درجة البواسير</div><div class="pills" id="hemP"></div></div>
+  <label class="f" style="margin-top:14px">تشخيص آخر<input id="dxO" type="text"></label>
+  <label class="f" id="opB" style="margin-top:14px">العملية المُجراة *<input id="op" type="text" list="ops"></label>
+  <div id="resB"><div class="g" style="margin-top:14px"><label class="f">مدة الأعراض قبل المراجعة<input id="durN" type="text" inputmode="decimal"></label><label class="f">الوحدة<select id="durU"><option value="w">أسبوع</option><option value="m" selected>شهر</option><option value="y">سنة</option></select></label></div>
+  <label class="f">التشخيص السابق من طبيب آخر<select id="prior"></select></label></div>
+  <div class="lb">نوع العلاج</div><div class="pills" id="txP"></div>
+  <label class="f" style="margin-top:14px">إدراج وصفة جاهزة<select id="rxI"></select></label>
+  <label class="f" style="margin-top:14px">الوصفة (كل دواء مع جرعته في سطر)<textarea id="txT" rows="5" dir="auto"></textarea></label>
+  <div class="row" style="margin-top:8px"><button class="btn" type="button" id="rxSv">حفظها كوصفة جاهزة</button></div>
+  <label class="f" style="margin-top:14px">ملاحظات الطبيبة<textarea id="drN" rows="2"></textarea></label>
+  <div class="err" id="dxE" role="alert"></div>
+  <div class="row"><button class="btn pri" id="dxS" type="button" style="flex:1">حفظ التشخيص والعلاج</button><button class="btn" id="dxPr" type="button">حفظ وطباعة</button><button class="btn" type="submit">إلغاء</button></div>
+</form>
+<datalist id="ops"><option value="ليزر ناسور عصعصي"><option value="ليزر بواسير"><option value="ربط البواسير"><option value="علاج الشق الشرجي"><option value="عملية ناسور شرجي"><option value="تصريف خراج"></datalist></dialog>
+
+<dialog id="rxG" class="sm"><form id="rxF"><h2>حفظ كوصفة جاهزة</h2><label class="f">اسم الوصفة<input id="rxN" type="text"></label><p class="mute">إذا كان الاسم موجوداً، تحل هذه الوصفة محل القديمة.</p><div class="row"><button class="btn pri" type="submit">حفظ</button><button class="btn" type="button" id="rxC">إلغاء</button></div></form></dialog>
+<dialog id="tsG"><h2 id="tsW"></h2>
+  <div class="pills" id="tsP"></div>
+  <div class="g" style="margin-top:14px"><label class="f">تاريخ التقرير<input type="date" id="tsD"></label></div>
+  <label class="f">النتيجة أو خلاصة التقرير<textarea id="tsT" rows="3"></textarea></label>
+  <div class="row"><button class="btn" id="tsC" type="button">تصوير التقرير</button><button class="btn" id="tsL" type="button">اختيار صورة محفوظة</button></div>
+  <input type="file" id="tsCi" accept="image/*" capture="environment" hidden><input type="file" id="tsLi" accept="image/*" multiple hidden>
+  <div class="ph" id="tsH"></div><div class="err" id="tsE" role="alert"></div>
+  <div class="row"><button class="btn pri" id="tsS" type="button" style="flex:1">حفظ التقرير</button><button class="btn" id="tsX" type="button">إلغاء</button></div></dialog>
+<dialog id="fileG"><div class="hd"><h2 id="fiW" style="margin:0"></h2><button class="btn" id="fiX">إغلاق</button></div><div class="mute" id="fiM"></div><div id="fiL"></div></dialog>
+<dialog id="imgG"><div class="row"><button class="btn" id="imX">إغلاق</button><button class="btn" id="imZ">تكبير</button></div><div class="sc"><img id="im" alt="صورة التقرير"></div></dialog>
+<dialog id="pinG" class="sm"><form id="pinF"><h2 id="pinT"></h2><p id="pinX" class="mute"></p><label class="f" id="curL">كلمة مروركِ الحالية<input id="cur" type="password" dir="ltr" autocomplete="off"></label><label class="f" style="margin-top:12px"><span id="pinL"></span><input id="pin" type="password" dir="ltr" autocomplete="off"></label><label class="f" id="pin2L" style="margin-top:12px">أعيدي كتابتها<input id="pin2" type="password" dir="ltr" autocomplete="off"></label><div class="err" id="pinE" role="alert"></div><div class="row"><button class="btn pri" type="submit" id="pinO">متابعة</button><button class="btn" type="button" id="pinC">إلغاء</button></div></form></dialog>
+<dialog id="recG" class="sm"><h2>رمز الاسترجاع</h2><p>اكتبيه على ورقة واحفظيها في مكان آمن خارج العيادة. إذا نسيتِ كلمة المرور، فهو الطريق الوحيد إلى بيانات المرضى. لن يظهر مرة ثانية.</p><p id="recC" dir="ltr" style="font:700 19px/1.7 monospace;overflow-wrap:anywhere;text-align:center"></p><label class="f"><input id="recK" type="checkbox" style="display:inline-block;width:22px;min-height:22px;vertical-align:middle;margin-inline-end:8px">كتبتُ الرمز وتأكدتُ منه</label><div class="row"><button class="btn pri" id="recO" disabled>متابعة</button></div></dialog>
+<dialog id="cfG" class="sm"><p id="cfT"></p><label class="f" id="cfL">اكتبي كلمة «مسح» للتأكيد<input id="cfI" type="text"></label><div class="row"><button class="btn bad" id="cfY">حذف</button><button class="btn" id="cfN">إلغاء</button></div></dialog>
+<div id="toast" role="status"></div>
+<div id="rxOut"></div>
+
+<script src="config.js"></script>
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lat=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.');
+const dig=s=>lat(s).replace(/\D/g,''),fmt=n=>Number(n||0).toLocaleString('en-US');
+const normP=s=>{let p=dig(s).replace(/^00964/,'').replace(/^964/,'');return /^7\d{9}$/.test(p)?'0'+p:p};
+const normN=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,10).padEnd(8,'0');
+const TY={first:'مراجعة أولى',follow:'متابعة',renew:'حالة جديدة',surgery:'عملية'};
+const DX={hemorrhoids:'بواسير',fissure:'شق شرجي',fistula:'ناسور شرجي',abscess:'خراج',pilonidal:'ناسور عصعصي',prolapse:'هبوط مستقيم',rectal_ca:'سرطان المستقيم',pruritus:'حكة شرجية',uti:'التهاب مجاري بولية',hernia:'فتق',other:'أخرى'};
+const PR={'':'غير مسجّل',none:'لم يُشخَّص سابقاً',hemorrhoids:'بواسير',fissure:'شق شرجي',fistula:'ناسور شرجي',abscess:'خراج',pilonidal:'ناسور عصعصي',ibs:'قولون عصبي أو إمساك',rectal_ca:'سرطان المستقيم',other:'أخرى'};
+const MON=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const TX={conservative:'غذاء ونمط حياة',medical:'أدوية',procedure:'إجراء في العيادة',surgery:'تحتاج عملية',referral:'إحالة'};
+const TS={lab:'تحاليل مختبر',us:'سونار',mri:'رنين',ct:'مفراس',xray:'أشعة سينية',scope:'ناظور',histo:'فحص نسيجي',other:'أخرى'};
+const radio=(n,o,t='radio')=>Object.entries(o).map(([v,l])=>`<label><input type="${t}" name="${n}" value="${v}"><span>${l}</span></label>`).join('');
+$('types').innerHTML=radio('type',TY);$('dxP').innerHTML=radio('dx',DX,'checkbox');$('hemP').innerHTML=radio('hem',{1:'الأولى',2:'الثانية',3:'الثالثة',4:'الرابعة'});
+$('txP').innerHTML=radio('tx',TX,'checkbox');$('tsP').innerHTML=radio('ts',TS);
+$('prior').innerHTML=Object.entries(PR).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+const val=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'';
+const setR=(n,a)=>$$(`[name=${n}]`).forEach(e=>e.checked=[].concat(a).map(String).includes(e.value));
+let tT;const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),2600)};
+
+let recs=[],meta={rx:[],rxS:{}},role=null,doctor=false,view='reg',editing=null,pid=null,matches=[],vid='';
+/* ---- encrypted cloud store: everything is encrypted on the tablet before it is sent ---- */
+const CFG=typeof firebaseConfig==='object'?firebaseConfig:{},DBU=String(CFG.databaseURL||'').replace(/\/+$/,''),AUTH='https://identitytoolkit.googleapis.com/v1/accounts:',TOK='https://securetoken.googleapis.com/v1/token';
+const te=new TextEncoder,td=new TextDecoder,SEC=['type','name','phone','age','sex','residence','amount','notes','pid','createdAt','updatedAt','amtLog'];
+const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const aes=(raw,ex=false)=>crypto.subtle.importKey('raw',raw,'AES-GCM',ex,['encrypt','decrypt']);
+async function seal(k,bytes,aad){const iv=rnd(12),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(aad)},k,bytes)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)}
+const unseal=(k,s,aad)=>{const u=unb(s);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:te.encode(aad)},k,u.subarray(12))};
+const enc=(k,o,a)=>seal(k,te.encode(JSON.stringify(o)),a),dec=async(k,s,a)=>JSON.parse(td.decode(await unseal(k,s,a)));
+const E=(m,c)=>Object.assign(new Error(m),{code:c}),NET='لا يوجد اتصال بالإنترنت. حاولي بعد قليل.';
+/* local copy on the tablet (ciphertext only) */
+let idb;const iopen=()=>new Promise((ok,no)=>{const r=indexedDB.open('clinic-cloud',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('days');d.createObjectStore('kv');d.createObjectStore('ph');d.createObjectStore('out',{autoIncrement:true})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const io=(st,m,f)=>new Promise((ok,no)=>{const t=idb.transaction(st,m),q=f(...[].concat(st).map(s=>t.objectStore(s)));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)});
+const kv=k=>io('kv','readonly',s=>s.get(k)),setKv=(k,v)=>io('kv','readwrite',s=>s.put(v,k));
+let ses=null,days=new Map,dec1=new Map,rxD={rx:[],rxS:{}},online=true,refused='',outN=0;
+async function http(url,o){let r;try{r=await fetch(url,o)}catch(_){online=false;throw E(NET,'net')}online=true;const j=await r.json().catch(()=>null);if(!r.ok)throw E((j&&(j.error&&j.error.message||j.error))||'http '+r.status,r.status);return j}
+const post=(u,b)=>http(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+async function token(){if(!ses)throw E('','none');if(ses.exp>Date.now()+120000)return ses.tok;
+  const j=await http(`${TOK}?key=${CFG.apiKey}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(ses.ref)}).catch(e=>{if(e.code!=='net'&&e.code>=400&&e.code<500)setTimeout(()=>endSession(),0);throw e});
+  ses.tok=j.id_token;ses.ref=j.refresh_token;ses.exp=Date.now()+j.expires_in*1000;await keep();return ses.tok}
+const db=async(p,o)=>http(`${DBU}/${p}.json?auth=${await token()}`,o);
+const patch=async v=>db('',{method:'PATCH',body:JSON.stringify(v)});
+const keep=()=>{const s=ses;return setKv('ses',{role:s.role,uid:s.uid,ref:s.ref,tok:s.tok,exp:s.exp,ks:s.ks,kh:s.kh,kd:s.kd,until:s.role==='doc'?Date.now()+12*36e5:0})};
+
+/* sign-in: one password gives both the Firebase password and the key that opens the clinic keys */
+async function derive(id,pass){const m=await crypto.subtle.importKey('raw',te.encode(pass.normalize('NFKC')),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('clinic|'+DBU+'|'+id),iterations:600000},m,512));return{pw:b64(b.subarray(0,32)),wrap:await aes(b.subarray(32))}}
+const mail=id=>id+'@clinic-register.example';
+async function account(id,pass,make){const d=await derive(id,pass);let j;try{j=await post(AUTH+(make?'signUp':'signInWithPassword')+'?key='+CFG.apiKey,{email:mail(id),password:d.pw,returnSecureToken:true})}catch(e){if(e.code==='net')throw e;if(/OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(e.message))throw E('فعّلي Email/Password في Authentication داخل Firebase.');if(/API key/i.test(e.message))throw E('إعدادات Firebase في config.js غير صحيحة.');if(/TOO_MANY/.test(e.message))throw E('محاولات كثيرة. انتظري قليلاً.');if(make)throw E('لم يُنشأ الحساب: '+e.message);throw E('كلمة المرور غير صحيحة')}
+  return{uid:j.localId,tok:j.idToken,ref:j.refreshToken,exp:Date.now()+j.expiresIn*1000,wrap:d.wrap}}
+const hkey=r=>crypto.subtle.importKey('raw',r,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+async function begin(a,role,k){ses={...a,role,ks:await aes(unb(k.ks)),kh:await hkey(unb(k.kh)),kd:k.kd?await aes(unb(k.kd)):null};delete ses.wrap;await keep()}
+const pub=()=>http(`${DBU}/pub.json`);
+async function signIn(kind,pass){const p=await pub();if(!p)throw E('لم تُجهَّز العيادة بعد. ابدئي من تاب الطبيبة.');const n=kind==='sec'?p.sec:p.doc;if(!n)throw E('لم تُحدَّد كلمة مرور السكرتيرة بعد.');
+  const code=pass.toUpperCase().replace(/[^A-Z2-7]/g,'');let a;try{a=await account(kind+n,pass)}catch(e){if(kind==='doc'&&code.length===28&&e.code!=='net')a=await account('rec'+p.rec,code);else throw e}
+  ses=a;try{const[role,w]=[await db('roles/'+a.uid),await db('keys/'+a.uid)];if(role!==kind||!w)throw E('هذا الحساب موقوف.');const k=await dec(a.wrap,w,'keys|'+a.uid);await begin(a,role,k)}catch(e){ses=null;throw e}}
+async function setup(pass){let p;p=await pub();if(p)throw E('العيادة مجهّزة سابقاً. ادخلي بكلمة مروركِ.');const n='1'+b64(rnd(6)).replace(/\W/g,'').toLowerCase(),a=await account('doc'+n,pass,true),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',code=[...rnd(28)].map(x=>A[x&31]).join(''),r=await account('rec'+n,code,true);ses=a;
+  try{await db('roles/'+a.uid,{method:'PUT',body:'"doc"'}).catch(e=>{throw e.code==='net'?e:E('انسخي rules.json إلى Rules في Realtime Database ثم اضغطي Publish. إذا كانت منشورة، احذفي كل بيانات القاعدة وأعيدي المحاولة.')});
+  const k={ks:b64(rnd(32)),kh:b64(rnd(32)),kd:b64(rnd(32))};
+  await patch({['roles/'+r.uid]:'doc',['keys/'+r.uid]:await enc(r.wrap,k,'keys|'+r.uid),['keys/'+a.uid]:await enc(a.wrap,k,'keys|'+a.uid),pub:{doc:n,docUid:a.uid,rec:n}});
+  await begin(a,'doc',k);return code.match(/.{4}/g).join('-')}catch(e){ses=null;throw e}}
+async function newPass(kind,pass,mine){const p=await pub(),old=p[kind+'Uid'];let m;try{m=await account(mine.replace(/[^A-Za-z2-7]/g,'').length===28?'rec'+p.rec:'doc'+p.doc,mine.replace(/[^A-Za-z2-7]/g,'').length===28?mine.toUpperCase().replace(/[^A-Z2-7]/g,''):mine)}catch(e){throw e.code==='net'?e:E('كلمة مروركِ الحالية غير صحيحة')}
+  const k=await dec(m.wrap,await db('keys/'+m.uid),'keys|'+m.uid),n='1'+b64(rnd(6)).replace(/\W/g,'').toLowerCase(),a=await account(kind+n,pass,true);if(kind==='sec')delete k.kd;
+  const v={['roles/'+a.uid]:kind,['keys/'+a.uid]:await enc(a.wrap,k,'keys|'+a.uid),['pub/'+kind]:n,['pub/'+kind+'Uid']:a.uid};if(old&&kind==='sec'){v['roles/'+old]=null;v['keys/'+old]=null}await patch(v);
+  if(kind==='doc'){const was=ses;ses=a;try{await begin(a,'doc',k);if(old)await patch({['roles/'+old]:null,['keys/'+old]:null})}catch(e){if(!ses)ses=was;throw e}}}
+
+/* days: server copy + waiting changes, decrypted in memory */
+const key8=d=>d.replace(/-/g,''),iso=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6),dayTs=d=>new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)).getTime();
+const blankDay=()=>({u:0,ts:0,v:{},m:{}});
+function lay(day,d,ops){for(const[p,x]of Object.entries(ops)){const a=p.split('/');if(a[0]==='days'&&a[1]===d){if(a[2]==='ts')day.ts=x;else if(x===null)delete day.v[a[3]];else day.v[a[3]]=x}if(a[0]==='med'&&a[1]===d){if(x===null)delete day.m[a[2]];else day.m[a[2]]=x}}return day}
+async function commit(ops,extra){const ds=[...new Set(Object.keys(ops).filter(p=>/^(days|med)\//.test(p)).map(p=>p.split('/')[1]))];
+  for(const d of ds){const x=days.get(d)||blankDay();if(!x.ts)ops[`days/${d}/ts`]=dayTs(d)}
+  const next=ds.map(d=>[d,lay(structuredClone(days.get(d)||blankDay()),d,ops)]);
+  await io(['days','out','ph'],'readwrite',(a,o,p)=>{next.forEach(([d,x])=>a.put(x,d));o.add(ops);for(const[q,x]of Object.entries(ops))if(q.startsWith('ph/'))x===null?p.delete(q.slice(3)):p.put(x,q.slice(3))});
+  next.forEach(([d,x])=>days.set(d,x));outN++;await build();flush()}
+let fl=null;function flush(){return fl||(fl=(async()=>{try{for(;;){if(!ses)return;const r=await io('out','readonly',s=>s.openCursor());if(!r){outN=0;refused='';return}const{key:k,value:ops}={key:r.key,value:r.value};
+  const v={...ops};for(const p of Object.keys(ops)){const a=p.split('/');if(a[0]==='days'||a[0]==='med')v['dayu/'+a[1]]={'.sv':'timestamp'}}
+  await patch(v);await io('out','readwrite',s=>s.delete(k));outN=await io('out','readonly',s=>s.count())}}catch(e){if(e.code!=='net')refused='رفض Firebase حفظ آخر إدخال. لا تمسحي بيانات المتصفح، وأخبريني بهذه الرسالة: '+e.message}finally{fl=null;onChange()}})())}
+async function pull(d,u){const[a,m]=await Promise.all([db('days/'+d),ses.role==='doc'?db('med/'+d):null]);const day=blankDay();day.u=u||0;day.ts=a&&a.ts||0;day.v=a&&a.v||{};day.m=m||{};
+  await io(['out','days'],'readwrite',(o,a)=>{const q=o.getAll();q.onsuccess=()=>{q.result.forEach(x=>lay(day,d,x));a.put(day,d)}});days.set(d,day)}
+let syncing=null;function sync(){return syncing||(syncing=(async()=>{try{if(!ses)return;if(ses.role==='sec'){const d=key8(today());for(const o of[...days.keys()])if(o!==d){days.delete(o);await io('days','readwrite',s=>s.delete(o))}await pull(d,0)}
+  else{const u=await db('dayu')||{};for(const d of Object.keys(u))if((days.get(d)||{}).u!==u[d])await pull(d,u[d]);for(const d of[...days.keys()])if(!u[d]&&days.get(d).u){days.delete(d);await io('days','readwrite',s=>s.delete(d))}
+    const m=await db('meta');if(m&&m.rx&&!outN){rxD=await dec(ses.kd,m.rx,'rx');await setKv('rx',m.rx)}}
+  await build()}finally{syncing=null;onChange()}})())}
+let es=null,esT=0,esP='';async function listen(){const p=ses&&(ses.role==='sec'?'days/'+key8(today()):'dayu');if(!p){if(es)es.close();es=null;return}if(es&&es.readyState!==2&&esP===p&&Date.now()-esT<45*6e4)return;if(es)es.close();const t=await token();esP=p;esT=Date.now();es=new EventSource(`${DBU}/${p}.json?auth=${t}`);const go=()=>flush().then(sync).catch(()=>{});es.addEventListener('put',go);es.addEventListener('patch',go);for(const x of['cancel','auth_revoked'])es.addEventListener(x,()=>{es.close()})}
+let list=[];async function build(){const out=[];for(const[d,x]of days){const l=[];for(const[id,c]of Object.entries(x.v)){const mk=x.m[id],tag=c+'|'+(mk||'');let r=dec1.get(id);if(!r||r.tag!==tag){try{r={tag,o:{...(await dec(ses.ks,c,'v|'+id)),...(mk&&ses.kd?await dec(ses.kd,mk,'m|'+id):{})}}}catch(_){continue}dec1.set(id,r)}l.push({dx:'',dxc:[],...r.o,id,date:iso(d)})}l.sort((a,b)=>a.createdAt-b.createdAt||(a.id<b.id?-1:1)).forEach((r,i)=>r.ds=i+1);out.push(...l)}
+  out.sort((a,b)=>a.date.localeCompare(b.date)||a.ds-b.ds);const n={};for(const r of out){const m=r.date.slice(0,7),y=r.date.slice(0,4);r.ms=n[m]=(n[m]||0)+1;r.ys=n[y]=(n[y]||0)+1}list=out}
+const pick=(r,k)=>Object.fromEntries(k.filter(x=>r[x]!==undefined).map(x=>[x,r[x]]));
+const MED=['dx','dxc','dxO','hem','op','durN','durU','prior','txc','txT','drN','tests'];
+const px=async p=>[...new Uint8Array(await crypto.subtle.sign('HMAC',ses.kh,te.encode(p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const person=r=>({pid:r.pid,name:r.name,phone:r.phone,age:r.age,sex:r.sex,residence:r.residence,last:r.date});
+const aged=o=>({...o,age:o.age==null?null:o.age+Math.max(0,+today().slice(0,4)-+o.last.slice(0,4))});
+async function endSession(){const was=ses;ses=null;if(es)es.close();es=null;days.clear();dec1.clear();list=[];rxD={rx:[],rxS:{}};await setKv('ses',null);if(was)setRole(null)}
+async function resume(){const s=await kv('ses');if(!s||(s.until&&s.until<Date.now())){if(s)await setKv('ses',null);return}ses=s;await opened()}
+async function opened(){const[ks,vs]=[await io('days','readonly',s=>s.getAllKeys()),await io('days','readonly',s=>s.getAll())];days=new Map(ks.map((k,i)=>[k,vs[i]]));outN=await io('out','readonly',s=>s.count());if(ses.kd){const c=await kv('rx');if(c)rxD=await dec(ses.kd,c,'rx').catch(()=>rxD)}
+  const w=await kv('who');if(w!==ses.role+DBU){if(!outN){days.clear();await io(['days','ph'],'readwrite',(a,p)=>{a.clear();p.clear()})}await setKv('who',ses.role+DBU)}
+  await build();if(ses.role==='doc')await keep()}
+
+const store={
+  async visit(b){const old=b.edit?list.find(r=>r.id===b.id):null;if(b.edit&&!old)throw E('هذه الزيارة غير موجودة');if(!old&&list.some(r=>r.id===b.id))return{ds:list.find(r=>r.id===b.id).ds};
+    const now=Date.now(),date=b.date||(old?old.date:today()),r={createdAt:now,...(old||{}),...pick(b,['type','name','phone','age','sex','residence','amount','notes']),pid:old?old.pid:b.pid&&b.pid!=='new'?b.pid:uid('p'),updatedAt:now,date};
+    if(old&&old.amount!==r.amount)r.amtLog=[...(old.amtLog||[]),{at:now,by:ses.role,from:old.amount,to:r.amount}];
+    const d=key8(date),o={[`days/${d}/v/${b.id}`]:await enc(ses.ks,pick(r,SEC),'v|'+b.id)};
+    if(old&&old.date!==date){const q=key8(old.date);o[`days/${q}/v/${b.id}`]=null;const m=(days.get(q)||blankDay()).m[b.id];if(m){o[`med/${q}/${b.id}`]=null;o[`med/${d}/${b.id}`]=m}}
+    if(old&&old.phone&&old.phone!==r.phone)o[`px/${await px(old.phone)}/${r.pid}`]=null;
+    if(r.phone&&!list.some(x=>x.pid===r.pid&&x.date>date&&x.id!==b.id))o[`px/${await px(r.phone)}/${r.pid}`]=await enc(ses.ks,person(r),'p|'+r.pid);
+    await commit(o);return{ds:list.find(x=>x.id===b.id).ds}},
+  async med(id,ch,ex={}){const r=list.find(x=>x.id===id);if(!r)throw E('هذه الزيارة غير موجودة');await commit({[`med/${key8(r.date)}/${id}`]:await enc(ses.kd,pick({...r,...ch},MED),'m|'+id),...ex})},
+  dx(b){const{id,...c}=b;return store.med(id,c)},
+  async test(b){const r=list.find(x=>x.id===b.id),ex={},ids=[];for(const f of b.blobs){const i=uid('i');ids.push(i);ex['ph/'+i]=await seal(ses.kd,await f.arrayBuffer(),'ph|'+i)}await store.med(b.id,{tests:[...(r.tests||[]),{id:uid('t'),kind:b.kind,date:b.date||r.date,text:b.text,photos:ids}]},ex)},
+  async testdel(b){const r=list.find(x=>x.id===b.id),t=(r.tests||[]).find(x=>x.id===b.test);if(t)await store.med(b.id,{tests:r.tests.filter(x=>x!==t)},Object.fromEntries(t.photos.map(i=>['ph/'+i,null])))},
+  async visitdel(b){const r=list.find(x=>x.id===b.id),d=key8(r.date),o={[`days/${d}/v/${r.id}`]:null,[`med/${d}/${r.id}`]:null};(r.tests||[]).forEach(t=>t.photos.forEach(i=>o['ph/'+i]=null));const rest=list.filter(x=>x.pid===r.pid&&x.id!==r.id);if(r.phone&&!rest.length)o[`px/${await px(r.phone)}/${r.pid}`]=null;else if(rest.length){const l=rest[rest.length-1];if(l.phone)o[`px/${await px(l.phone)}/${l.pid}`]=await enc(ses.ks,person(l),'p|'+l.pid)}await commit(o)},
+  async rxsave(){const c=await enc(ses.kd,rxD,'rx');await setKv('rx',c);await commit({'meta/rx':c})},
+  rx(b){rxD={...rxD,rx:b.list};return store.rxsave()},rxs(b){rxD={...rxD,rxS:b};return store.rxsave()},
+  async wipe(){await flush();if(outN)throw E('توجد إدخالات لم تُرفع بعد. انتظري اتصال الإنترنت.');await patch({days:null,med:null,dayu:null,px:null,ph:null});await io(['days','ph'],'readwrite',(a,p)=>{a.clear();p.clear()});days.clear();dec1.clear();await build()}
+};
+async function findPeople(p,n){if(ses.role==='doc'){const by=new Map;for(const r of list)if((p.length===11&&r.phone===p)||(n.length>=6&&normN(r.name).startsWith(n))){const o=by.get(r.pid)||{dx:[]};if(r.dx&&!o.dx.includes(r.dx))o.dx.push(r.dx);by.set(r.pid,{...aged(person(r)),same:p.length===11&&r.phone===p,dx:o.dx})}return[...by.values()].slice(-5)}
+  if(p.length!==11)return[];const by=new Map(list.filter(r=>r.phone===p).map(r=>[r.pid,person(r)]));try{const o=await db('px/'+await px(p));for(const[i,c]of Object.entries(o||{}))by.set(i,await dec(ses.ks,c,'p|'+i))}catch(e){if(e.code!=='net')throw e}return[...by.values()].slice(-5).map(o=>({...aged(o),same:true,dx:[]}))}
+async function photo(i){let c=await io('ph','readonly',s=>s.get(i));if(!c){c=await db('ph/'+i);if(!c)throw E('الصورة غير موجودة');await io('ph','readwrite',s=>s.put(c,i))}return new Blob([await unseal(ses.kd,c,'ph|'+i)],{type:'image/jpeg'})}
+
+/* bridge between the screens and the store */
+function onChange(){if(!role||!ses)return warn();recs=list;meta={rx:rxD.rx,rxS:rxD.rxS};render()}
+async function load(){recs=list;meta={rx:rxD.rx,rxS:rxD.rxS}}
+async function send(p,b){if(!ses)throw E('يلزم تسجيل الدخول');const j=await store[p](b);await load();return j||{}}
+const warn=()=>{const t=refused||(outN?`${outN} إدخال محفوظ على هذا التاب بانتظار الإنترنت.`:!online&&role?'لا يوجد إنترنت. يمكنكِ متابعة التسجيل.':'');$('warn').hidden=!t;$('warnT').textContent=t};
+
+/* registration */
+const order=a=>[...a].sort((x,y)=>x.date.localeCompare(y.date)||x.ds-y.ds);
+function seqs(d){const o=recs.filter(r=>r.id!==editing),mx=(n,k)=>o.reduce((m,r)=>r.date.slice(0,n)===d.slice(0,n)?Math.max(m,r[k]):m,0)+1;return{ys:mx(4,'ys'),ms:mx(7,'ms'),ds:mx(10,'ds')}}
+function showSeq(){const d=$('date').value;if(!d){$('seq').textContent='';return}const e=recs.find(r=>r.id===editing),s=e&&e.date===d?e:seqs(d);$('seq').textContent=doctor?`التسلسل: اليومي ${s.ds} · الشهري ${s.ms} · السنوي ${s.ys}`:`التسلسل اليومي ${s.ds}`}
+function blank(){editing=null;pid=null;vid=uid('v');matches=[];$('f').reset();setR('type','first');$('date').value=today();$('dateB').hidden=!doctor;$('old').hidden=true;$('msg').textContent='';$('fT').textContent='تسجيل زيارة';$('sv').textContent='حفظ الزيارة';render()}
+let lkN=0,lkT;
+function lookup(){if(editing)return;clearTimeout(lkT);lkT=setTimeout(findOld,250)}
+async function findOld(){if(editing)return;const p=normP($('phone').value),n=$('name').value.trim(),k=++lkN;
+  if(p.length!==11&&(!doctor||normN(n).length<6)){if(!pid){matches=[];$('old').hidden=true}return}
+  const c=matches.find(m=>m.pid===pid);if(c&&(c.phone===p||normN(c.name)===normN(n)))return;if(pid==='new'&&matches.length)return;
+  let l;try{l=await findPeople(p,normN(n))}catch(_){return}if(k!==lkN||editing)return;
+  pid=null;matches=l;$('old').hidden=!l.length;
+  $('old').innerHTML='<b>هل هو مريض سابق؟</b>'+l.map((m,i)=>`<div><b>${esc(m.name)}</b> <span class="mute">آخر زيارة ${esc(m.last)}${m.dx.length?' · '+m.dx.map(esc).join('، '):''}</span><div class="row"><button type="button" class="btn" data-i="${i}" data-t="follow">نعم، لنفس المرض</button><button type="button" class="btn" data-i="${i}" data-t="renew">نعم، لمرض آخر</button><button type="button" class="btn" data-i="${i}" data-t="surgery">نعم، لعملية</button></div></div>`).join('')+'<div><button type="button" class="btn" data-new="1">لا، شخص آخر</button></div>'}
+$('phone').oninput=e=>{if(pid==='new')pid=null;lookup()};$('name').oninput=lookup;
+$('old').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#old .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));$('msg').textContent='';
+  if(b.dataset.new){pid='new';setR('type','first');return}
+  const r=matches[b.dataset.i];pid=r.pid;setR('type',b.dataset.t);
+  for(const k of['name','sex','residence'])$(k).value=r[k]||'';if(!$('phone').value)$('phone').value=r.phone;
+  $('age').value=r.age??''};
+$('amount').oninput=e=>{const v=dig(e.target.value);e.target.value=v?fmt(v):''};
+$('date').onchange=render;$('clr').onclick=blank;
+$('f').onsubmit=async e=>{e.preventDefault();if($('sv').disabled)return;
+  const bad=t=>{$('msg').textContent=t},d=$('date').value,phone=normP($('phone').value),name=$('name').value.trim(),a=dig($('age').value);
+  if(!name)return bad('اكتبي اسم المريض');if(!d)return bad('اختاري التاريخ');if(d>today())return bad('التاريخ في المستقبل');
+  if(phone&&!/^07\d{9}$/.test(phone))return bad('رقم الهاتف 11 رقماً ويبدأ بـ 07');if(a&&+a>110)return bad('تأكدي من العمر');
+  if(!editing&&!pid&&phone)await findOld();if(!editing&&!pid&&matches.some(m=>m.same&&m.phone===phone))return bad('هذا الرقم مسجّل سابقاً. اختاري من الأزرار أعلاه: هل هو مريض سابق؟');
+  $('sv').disabled=true;
+  try{clearTimeout(lkT);const j=await send('visit',{id:editing||vid,edit:!!editing,pid,date:doctor?d:undefined,type:val('type'),name,phone,age:a?+a:null,sex:$('sex').value,residence:$('residence').value.trim(),amount:+dig($('amount').value),notes:$('notes').value.trim()});
+    toast('حُفظت الزيارة، التسلسل اليومي '+j.ds);blank();scrollTo(0,0);
+  }catch(e){bad(e.message)}
+  $('sv').disabled=false};
+function edit(r){show('reg');blank();editing=r.id;for(const k of['phone','name','age','sex','residence','notes','date'])$(k).value=r[k]??'';$('amount').value=r.amount?fmt(r.amount):'';setR('type',r.type);$('fT').textContent='تعديل زيارة';$('sv').textContent='حفظ التعديل';render();scrollTo(0,0)}
+
+/* tables */
+function table(l,full){if(!l.length)return'<p class="mute">لا توجد زيارات.</p>';
+  return`<table><thead><tr>${full?'<th>التاريخ</th><th>سنوي</th><th>شهري</th>':''}<th>يومي</th><th>الاسم</th><th>النوع</th><th>العمر</th>${full?'<th>الهاتف</th><th>السكن</th><th>التشخيص</th>':''}<th>المبلغ</th><th></th></tr></thead><tbody>${l.map(r=>`<tr>${full?`<td class="n">${esc(r.date)}</td><td>${+r.ys}</td><td>${+r.ms}</td>`:''}<td>${+r.ds}</td><td>${esc(r.name)}</td><td><span class="tag ${esc(r.type)}">${esc(TY[r.type])}</span></td><td>${esc(r.age)}</td>${full?`<td class="n">${esc(r.phone)}</td><td>${esc(r.residence)}</td><td>${esc(r.dx)}${r.op?'<br>'+esc(r.op):''}</td>`:''}<td class="n">${fmt(r.amount)}</td><td class="n"><button class="btn" data-e="${esc(r.id)}">تعديل</button>${full?` <button class="btn" data-f="${esc(r.id)}">الملف</button> <button class="btn bad" data-d="${esc(r.id)}">حذف</button>`:''}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="${full?9:4}">المجموع: ${l.length}</td><td class="n" colspan="${full?3:2}">${fmt(l.reduce((s,r)=>s+r.amount,0))} د.ع</td></tr></tfoot></table>`}
+$('day').onclick=$('rec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=recs.find(x=>x.id===(b.dataset.e||b.dataset.d||b.dataset.f));if(!r)return;if(b.dataset.f)return openFile(r.pid);
+  if(b.dataset.e)return edit(r);ask(`حذف زيارة ${r.name} بتاريخ ${r.date}؟ لا يمكن التراجع.`,false,async()=>{await send('visitdel',{id:r.id});render();toast('حُذفت الزيارة')})};
+function ask(t,word,fn){$('cfT').textContent=t;$('cfL').hidden=!word;$('cfI').value='';$('cfG').showModal();$('cfY').onclick=async()=>{if(word&&$('cfI').value.trim()!=='مسح')return;$('cfG').close();try{await fn()}catch(e){toast(e.message)}}}
+$('cfN').onclick=()=>$('cfG').close();
+
+/* diagnosis */
+let cur=null;
+function renderDx(){const l=order(recs.filter(r=>r.date===$('dxDay').value)),p=l.filter(r=>!r.dx);
+  $('dxL').innerHTML=l.length?`<p>${p.length?`بانتظار التشخيص: <b>${p.length}</b> من ${l.length}`:'اكتمل تشخيص كل الزيارات.'}</p>`+[...p,...l.filter(r=>r.dx)].map(r=>`<div class="dxc"><div><b>${+r.ds}. ${esc(r.name)}</b> <span class="tag ${esc(r.type)}">${esc(TY[r.type])}</span><div class="mute">${[r.age!=null?r.age+' سنة':'',r.residence,r.dx,r.op].filter(Boolean).map(esc).join(' · ')}</div></div><div class="acts"><button class="btn ${r.dx?'':'pri'}" data-x="${esc(r.id)}">${r.dx?'تعديل':'تشخيص وعلاج'}</button><button class="btn" data-a="${esc(r.id)}">إضافة تقرير${(r.tests||[]).length?' ('+r.tests.length+')':''}</button><button class="btn" data-p="${esc(r.pid)}">الملف</button></div></div>`).join(''):'<p class="mute">لا توجد زيارات في هذا اليوم.</p>'}
+$('dxDay').onchange=renderDx;
+const syncH=()=>{$('hemB').hidden=!document.querySelector('[name=dx][value=hemorrhoids]').checked};$('dxP').onchange=syncH;
+const acts=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.x)openDx(d.x);else if(d.a)openTs(d.a);else if(d.p)openFile(d.p);else if(d.r)askPrint(d.r);else if(d.im)showImg(d.im);else if(d.rt)delTest(d.rt,d.v)};
+$('dxL').onclick=$('fiL').onclick=acts;
+function openDx(id){const r=recs.find(x=>x.id===id);if(!r)return;cur=r.id;
+  const past=order(recs.filter(x=>x.pid===r.pid&&x.id!==r.id&&x.dx&&x.date<=r.date)),last=past[past.length-1];
+  $('dxW').textContent=r.name;$('dxM').textContent=[TY[r.type],...past.slice(-4).map(x=>x.date+': '+x.dx)].join(' · ');
+  const src=!r.dx&&last&&(r.type==='follow'||r.type==='surgery')?last:r;
+  setR('dx',src.dxc||[]);setR('hem',src.hem||'');$('dxO').value=src.dxO||'';$('op').value=r.op||'';$('opB').hidden=r.type!=='surgery';$('resB').hidden=r.type==='follow'||(r.type==='surgery'&&!!last);
+  $('durN').value=r.durN??'';$('durU').value=r.durU||'m';$('prior').value=r.prior||'';setR('tx',r.txc||[]);$('txT').value=r.txT||'';$('drN').value=r.drN||'';$('dxE').textContent='';syncH();$('dxG').showModal()}
+async function saveDx(){const r=recs.find(x=>x.id===cur),dxc=$$('[name=dx]:checked').map(x=>x.value),dxO=$('dxO').value.trim(),hem=dxc.includes('hemorrhoids')?val('hem'):'',op=$('op').value.trim(),bad=t=>{$('dxE').textContent=t};
+  if(!dxc.length&&!dxO)return bad('اختاري تشخيصاً واحداً على الأقل');if(r.type==='surgery'&&!op)return bad('اكتبي العملية المُجراة');
+  const dn=lat($('durN').value).trim();if(dn&&!/^\d+(\.\d+)?$/.test(dn))return bad('مدة الأعراض يجب أن تكون رقماً');
+  const lab=dxc.filter(v=>v!=='other').map(v=>DX[v]+(v==='hemorrhoids'&&hem?' درجة '+hem:''));if(dxO)lab.push(dxO);else if(dxc.includes('other'))lab.push('أخرى');
+  try{await send('dx',{id:r.id,dxc,dxO,hem,op:r.type==='surgery'?op:'',dx:lab.join(' + '),durN:dn?+dn:null,durU:$('durU').value,prior:$('prior').value,txc:$$('[name=tx]:checked').map(x=>x.value),txT:$('txT').value.trim(),drN:$('drN').value.trim()});$('dxG').close();render();refFile();toast('حُفظ التشخيص');return true}catch(e){bad(e.message)}}
+$('dxS').onclick=saveDx;$('dxPr').onclick=async()=>{const id=cur;if(!$('txT').value.trim()){$('dxE').textContent='الوصفة فارغة';return}if(await saveDx())askPrint(id)};
+
+/* prescriptions */
+const rxS=()=>({head:false,dx:true,x:0,y:0,...meta.rxS});
+const shift=(a,b)=>Array.from({length:31},(_,i)=>i-15).map(v=>`<option value="${v}">${v?Math.abs(v)+' ملم '+(v<0?a:b):'بلا إزاحة'}</option>`).join('');
+$('rxY').innerHTML=shift('للأعلى','للأسفل');$('rxX').innerHTML=shift('لليسار','لليمين');
+/* positions in mm, measured from the clinic's printed A5 sheet */
+function printRx(r){const c=rxS(),o=$('rxOut'),L=String(r.txT||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return toast('الوصفة فارغة');
+  const [y,m,d]=r.date.split('-'),box=(l,t,w,pt,cls,h)=>`<div class="c ${cls}" style="left:${l}mm;top:${t}mm;width:${w}mm;font-size:${pt}pt"><span>${h}</span></div>`,mid=(x,h)=>box(x-4,60.2,8,8.5,'','<span style="display:block;text-align:center">'+h+'</span>');
+  const pre=!c.head,dx=c.dx&&r.dx?esc(r.dx):'';
+  o.innerHTML=(pre?box(67,60.2,53,11,'ar',esc(r.name))+box(43,60.2,14,10.5,'ar',esc(r.age))+mid(32.3,d)+mid(26,m)+box(17.3,60.2,8,8.5,'',y.startsWith('202')?y[3]:y)+(dx?box(25,71.8,91,11,'ar',dx):'')
+    :box(14,18,120,17,'ar','<b>د. علياء عادل الشمري</b>')+box(14,27,120,11,'ar','أخصائية الجراحة العامة وأمراض الشرج والمستقيم')+box(60,45,74,11,'ar','الاسم: '+esc(r.name))+box(38,45,20,11,'ar','العمر: '+esc(r.age))+box(14,45,24,10,'',`${d}/${m}/${y}`)+(dx?box(25,56,109,11,'ar','التشخيص: '+dx):'')+box(14,56,11,16,'','<b>Rx</b>'))
+    +`<div class="m" style="top:${pre?79:66}mm">${L.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`;
+  o.querySelectorAll('.c').forEach(e=>{let f=parseFloat(e.style.fontSize);while(f>6&&e.firstChild.getBoundingClientRect().width>e.getBoundingClientRect().width+.5)e.style.fontSize=(f-=.5)+'pt'});
+  const b=o.querySelector('.m'),max=(pre?99:130)*96/25.4;let f=13;b.style.fontSize=f+'pt';while(f>9&&b.offsetHeight>max)b.style.fontSize=(f-=.5)+'pt';
+  if(b.offsetHeight>max)return toast('الوصفة أطول من ورقة واحدة. اختصريها.');
+  o.querySelectorAll(':scope>div').forEach(e=>{e.style.marginTop=c.y+'mm';e.style.marginLeft=c.x+'mm'});
+  window.print()}
+function drawRx(){const a=meta.rx||[];$('rxI').innerHTML=`<option value="">${a.length?'اختاري وصفة':'لا توجد وصفات جاهزة بعد'}</option>`+a.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('');
+  $('rxL').innerHTML=a.length?a.map((x,i)=>`<div class="dxc"><div><b>${esc(x.n)}</b><div class="mute" style="white-space:pre-wrap">${esc(x.t)}</div></div><button class="btn bad" data-i="${i}">حذف</button></div>`).join(''):'<p class="mute">اكتبي الوصفة في شاشة التشخيص ثم اضغطي «حفظها كوصفة جاهزة».</p>';
+  const c=rxS();$('rxH').value=c.head?'1':'0';$('rxD').value=c.dx?'1':'0';$('rxY').value=c.y;$('rxX').value=c.x}
+$('rxI').onchange=e=>{const x=(meta.rx||[])[e.target.value];e.target.value='';if(!x)return;const o=$('txT').value.trim();$('txT').value=o?o+'\n'+x.t:x.t};
+$('rxSv').onclick=()=>{if(!$('txT').value.trim())return toast('اكتبي الوصفة أولاً');$('rxN').value='';$('rxG').showModal()};$('rxC').onclick=()=>$('rxG').close();
+const saveRx=async list=>{await send('rx',{list});drawRx()};
+function askPrint(id){printRx(id?list.find(x=>x.id===id):{name:'اسم المريض الثلاثي',age:40,dx:'تجربة طباعة',date:today(),txT:'Line 1\nLine 2\nسطر تجربة'})}
+$('rxF').onsubmit=async e=>{e.preventDefault();const n=$('rxN').value.trim();if(!n)return;try{await saveRx([...(meta.rx||[]).filter(x=>x.n!==n),{n,t:$('txT').value.trim()}]);$('rxG').close();toast('حُفظت الوصفة الجاهزة')}catch(e){toast(e.message)}};
+$('rxL').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=meta.rx[b.dataset.i];ask(`حذف الوصفة الجاهزة «${x.n}»؟`,false,()=>saveRx(meta.rx.filter(y=>y!==x)))};
+for(const i of['rxH','rxD','rxY','rxX'])$(i).onchange=()=>send('rxs',{head:$('rxH').value==='1',dx:$('rxD').value==='1',x:+$('rxX').value,y:+$('rxY').value}).catch(e=>toast(e.message));
+$('rxTest').onclick=()=>askPrint();
+
+/* reports: lab, ultrasound, imaging, with photos */
+let tsId=null,tsP=[],fp=null,urls=[];
+const free=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]},url=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
+function openTs(id){const r=recs.find(x=>x.id===id);if(!r)return;tsId=id;tsP=[];$('tsW').textContent='تقرير: '+r.name;setR('ts',[]);$('tsD').value=r.date;$('tsT').value='';$('tsE').textContent='';drawTs();$('tsG').showModal()}
+const drawTs=()=>{$('tsH').innerHTML=tsP.map((b,i)=>`<button type="button" data-i="${i}" aria-label="إزالة الصورة"><img alt="" src="${url(b)}"></button>`).join('')+(tsP.length?'<span class="mute">اضغطي على الصورة لإزالتها.</span>':'')};
+$('tsH').onclick=e=>{const b=e.target.closest('[data-i]');if(b){tsP.splice(+b.dataset.i,1);drawTs()}};
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.7));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}}
+let busy=0;
+$('tsCi').onchange=$('tsLi').onchange=async e=>{const fs=[...e.target.files],id=tsId;e.target.value='';$('tsE').textContent='';busy++;$('tsS').disabled=true;for(const f of fs)try{const b=await shrink(f);if(id===tsId)tsP.push(b)}catch(_){$('tsE').textContent='لم تُفتح إحدى الصور. استعملي صورة JPG أو PNG.'}if(!--busy)$('tsS').disabled=false;drawTs()};
+$('tsC').onclick=()=>$('tsCi').click();$('tsL').onclick=()=>$('tsLi').click();
+const endTs=()=>{tsP=[];tsId=null;$('tsG').close()};$('tsX').onclick=endTs;
+$('tsS').onclick=async()=>{const k=val('ts'),text=$('tsT').value.trim(),bad=t=>{$('tsE').textContent=t};if(!k)return bad('اختاري نوع التقرير');if(!text&&!tsP.length)return bad('اكتبي النتيجة أو أضيفي صورة');
+  $('tsS').disabled=true;try{await send('test',{id:tsId,kind:k,date:$('tsD').value,text,blobs:[...tsP]});endTs();render();refFile();toast('حُفظ التقرير')}catch(e){bad(e.message)}$('tsS').disabled=false};
+function delTest(tid,vid){const r=recs.find(x=>x.id===vid),t=r&&(r.tests||[]).find(x=>x.id===tid);if(!t)return;ask('حذف هذا التقرير وصوره؟ لا يمكن التراجع.',false,async()=>{await send('testdel',{id:vid,test:tid});render();refFile()})}
+const refFile=()=>{if($('fileG').open)openFile(fp)};
+async function openFile(p){fp=p;const l=order(recs.filter(r=>r.pid===p)).reverse();if(!l.length)return;const a=l[0];free();$('fiW').textContent=a.name;$('fiM').textContent=[a.age!=null?a.age+' سنة':'',a.phone,a.residence,'عدد الزيارات '+l.length].filter(Boolean).join(' · ');
+  $('fiL').innerHTML=l.map(r=>`<div class="vis"><b class="n">${esc(r.date)}</b> <span class="tag ${esc(r.type)}">${esc(TY[r.type])}</span><p><b>المبلغ:</b> ${fmt(r.amount)} د.ع</p><p><b>التشخيص:</b> ${esc(r.dx||'لم يُسجَّل')}</p>${r.op?`<p><b>العملية:</b> ${esc(r.op)}</p>`:''}${(r.txc||[]).length||r.txT?`<p><b>العلاج:</b> ${esc([(r.txc||[]).map(k=>TX[k]).join('، '),r.txT].filter(Boolean).join('\n'))}</p>`:''}${(r.amtLog||[]).map(x=>`<p class="mute">عُدّل المبلغ من ${fmt(x.from)} إلى ${fmt(x.to)} (${x.by==='doc'?'الطبيبة':'السكرتيرة'}، ${new Date(x.at).toLocaleString('en-GB')})</p>`).join('')}${r.drN?`<p><b>ملاحظات:</b> ${esc(r.drN)}</p>`:''}${(r.tests||[]).map(t=>`<div class="tst"><b>${esc(TS[t.kind])}</b> <span class="mute n">${esc(t.date)}</span><p>${esc(t.text)}</p><div class="ph">${t.photos.map(i=>`<button data-im="${esc(i)}" aria-label="فتح الصورة"><img alt=""></button>`).join('')}</div><div class="row"><button class="btn bad" data-rt="${esc(t.id)}" data-v="${esc(r.id)}">حذف التقرير</button></div></div>`).join('')}<div class="row"><button class="btn" data-x="${esc(r.id)}">التشخيص والعلاج</button><button class="btn" data-a="${esc(r.id)}">إضافة تقرير</button>${r.txT?`<button class="btn" data-r="${esc(r.id)}">طباعة الوصفة</button>`:''}</div></div>`).join('');
+  if(!$('fileG').open)$('fileG').showModal();for(const b of $$('#fiL [data-im]'))photo(b.dataset.im).then(x=>{b.firstChild.src=url(x)}).catch(()=>{b.replaceWith('تعذّر فتح الصورة. تحتاج إلى الإنترنت أول مرة.')});}
+$('fiX').onclick=()=>$('fileG').close();
+async function showImg(i){try{const x=await photo(i);$('im').className='';$('im').src=url(x);$('imgG').showModal()}catch(e){toast(e.message)}}
+$('imX').onclick=()=>$('imgG').close();$('imZ').onclick=$('im').onclick=()=>$('im').classList.toggle('z');
+
+/* statistics */
+const bars=o=>{const a=Object.entries(o).sort((x,y)=>y[1]-x[1]);return a.length?a.map(([k,v])=>`<div class="br"><span>${esc(k)}</span><i style="width:${v/a[0][1]*100}%"></i><b>${v}</b></div>`).join(''):'<p class="mute">لا توجد بيانات.</p>'};
+function renderSt(){const T0=today();$('kp').innerHTML=[['وارد اليوم',10],['وارد الشهر',7],['وارد السنة',4]].map(([t,n])=>{const l=recs.filter(r=>r.date.slice(0,n)===T0.slice(0,n)),o=l.filter(r=>r.type==='surgery'),S=a=>a.reduce((s,r)=>s+r.amount,0);return`<section class="card"><h2>${t}</h2><b class="n">${fmt(S(l))}</b><div class="mute">مراجعات: ${l.length-o.length} (${fmt(S(l)-S(o))})<br>عمليات: ${o.length} (${fmt(S(o))})</div></section>`}).join('');const n=+$('per').value,d=$('pD').value;if(!d)return;const l=recs.filter(r=>r.date.slice(0,n)===d.slice(0,n));
+  $('stT').textContent=n===10?d:n===7?MON[+d.slice(5,7)-1]+' '+d.slice(0,4):'سنة '+d.slice(0,4);
+  const m=n===4?7:10,keys=[...new Set(l.map(r=>r.date.slice(0,m)))].sort(),T=Object.keys(TY);
+  const cells=a=>T.map(t=>`<td>${a.filter(r=>r.type===t).length}</td>`).join('')+`<td><b>${a.length}</b></td><td class="n">${fmt(a.reduce((s,r)=>s+r.amount,0))}</td>`;
+  $('stB').innerHTML=l.length?`<table><thead><tr><th>${n===4?'الشهر':'اليوم'}</th>${T.map(t=>`<th>${TY[t]}</th>`).join('')}<th>المجموع</th><th>المبلغ (د.ع)</th></tr></thead><tbody>${keys.map(k=>`<tr><td class="n">${n===4?MON[+k.slice(5)-1]:k}</td>${cells(l.filter(r=>r.date.slice(0,m)===k))}</tr>`).join('')}</tbody><tfoot><tr><td>المجموع</td>${cells(l)}</tr></tfoot></table><p class="mute">عدد المرضى دون تكرار: ${new Set(l.map(r=>r.pid)).size}</p>`:'<p class="mute">لا توجد زيارات في هذه الفترة.</p>';
+  const dx={},rs={},seen=new Set;for(const r of l){for(const c of r.dxc||[])if(!seen.has(r.pid+c)){seen.add(r.pid+c);dx[DX[c]]=(dx[DX[c]]||0)+1}if(!seen.has(r.pid)){seen.add(r.pid);const k=r.residence||'غير مسجّل';rs[k]=(rs[k]||0)+1}}
+  $('stD').innerHTML=bars(dx);$('stR').innerHTML=bars(rs)}
+$('per').onchange=$('pD').onchange=renderSt;
+
+/* records, backup, export */
+function years(){const ys=[...new Set([today().slice(0,4),...recs.map(r=>r.date.slice(0,4))])].sort().reverse();for(const i of['rY','xY']){const v=$(i).value;$(i).innerHTML=ys.map(y=>`<option>${y}</option>`).join('');if(ys.includes(v))$(i).value=v}}
+function renderRec(){const q=normN(lat($('q').value)),l=order(recs.filter(r=>r.date.startsWith($('rY').value)&&(!q||[r.name,r.phone,r.dx,r.op].some(v=>normN(v).includes(q))))).reverse();$('rec').innerHTML=(l.length>300?'<p class="mute">تظهر أحدث 300 زيارة. استعملي البحث للوصول إلى الأقدم.</p>':'')+table(l.slice(0,300),true)}
+$('q').oninput=$('rY').onchange=renderRec;
+function down(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+const months=r=>r.durN==null?'':+(r.durU==='y'?r.durN*12:r.durU==='w'?r.durN/4.345:r.durN).toFixed(2);
+$('xR').onclick=()=>{const y=$('xY').value,code={},K=Object.keys(DX);let i=0;for(const r of[...recs].sort((a,b)=>a.createdAt-b.createdAt))code[r.pid]??='P-'+String(++i).padStart(5,'0');
+  const l=order(recs.filter(r=>r.date.startsWith(y)));if(!l.length)return toast('لا توجد زيارات في هذه السنة');
+  down(`clinic-research-${y}.csv`,csv([['patient_code','visit_date','visit_type','age','sex','residence',...K.map(k=>'dx_'+k),'dx_other_text','hemorrhoid_grade','operation','symptom_duration_months','prior_diagnosis',...Object.keys(TX).map(k=>'tx_'+k),...Object.keys(TS).map(k=>'test_'+k)],...l.map(r=>[code[r.pid],r.date,r.type,r.age,r.sex,r.residence,...K.map(k=>r.dx?+(r.dxc||[]).includes(k):''),r.dxO,r.hem,r.op,months(r),r.prior,...Object.keys(TX).map(k=>r.dx?+(r.txc||[]).includes(k):''),...Object.keys(TS).map(k=>+(r.tests||[]).some(t=>t.kind===k))])]),'text/csv')};
+$('xF').onclick=()=>{const y=$('xY').value,l=order(recs.filter(r=>r.date.startsWith(y)));if(!l.length)return toast('لا توجد زيارات في هذه السنة');
+  down(`clinic-full-${y}.csv`,csv([['التاريخ','سنوي','شهري','يومي','النوع','الاسم','الهاتف','العمر','الجنس','السكن','التشخيص','العملية','العلاج','التقارير','المبلغ','ملاحظات','ملاحظات الطبيبة'],...l.map(r=>[r.date,r.ys,r.ms,r.ds,TY[r.type],r.name,r.phone?r.phone.slice(0,4)+' '+r.phone.slice(4):'',r.age,{F:'أنثى',M:'ذكر'}[r.sex],r.residence,r.dx,r.op,[...(r.txc||[]).map(k=>TX[k]),r.txT].filter(Boolean).join('، '),(r.tests||[]).map(t=>TS[t.kind]+' '+t.date+': '+t.text).join(' | '),r.amount,r.notes,r.drN])]),'text/csv')};
+$('wipe').onclick=()=>ask(`ستُحذف ${recs.length} زيارة مع صور التقارير نهائياً من كل الأجهزة.`,true,async()=>{await send('wipe',{word:'مسح'});blank();toast('السجل فارغ وجاهز للبدء')});
+
+/* sign-in */
+let mode='sec';
+const pinOpen=m=>{mode=m;const mk=m==='setup'||m==='nsec'||m==='ndoc';$('pinT').textContent={sec:'دخول السكرتيرة',doc:'دخول الطبيبة',setup:'تجهيز العيادة',nsec:'كلمة مرور السكرتيرة',ndoc:'تغيير كلمة مروري'}[m];
+  $('pinX').textContent={sec:'',doc:'إذا نسيتِها، اكتبي رمز الاسترجاع.',setup:'اختاري كلمة مرور لكِ وحدكِ: 12 حرفاً أو أكثر، ومن الأفضل أربع كلمات غير مترابطة.',nsec:'12 حرفاً أو أكثر. تُكتب مرة واحدة على تابها. تغييرها يوقف دخول تابها الحالي.',ndoc:'12 حرفاً أو أكثر.'}[m];
+  $('pinL').textContent=mk?'كلمة المرور الجديدة':'كلمة المرور';$('curL').hidden=m!=='nsec'&&m!=='ndoc';$('pin2L').hidden=!mk;for(const i of['pin','pin2','cur'])$(i).value='';$('pinE').textContent='';$('pinG').showModal()};
+$('v-login').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pinOpen(b.dataset.k)};$('pinB').onclick=()=>pinOpen('ndoc');$('secB').onclick=()=>pinOpen('nsec');$('pinC').onclick=()=>$('pinG').close();$('lock').onclick=()=>endSession();
+$('pinF').onsubmit=async e=>{e.preventDefault();const bad=t=>{$('pinE').textContent=t},p=$('pin').value.trim(),mk=!$('pin2L').hidden;if(!p)return bad('اكتبي كلمة المرور');if(mk&&p.length<12)return bad('كلمة المرور 12 حرفاً أو أكثر');if(mk&&p!==$('pin2').value.trim())return bad('الكلمتان غير متطابقتين');
+  $('pinO').disabled=true;bad('لحظة من فضلك');try{if(mode==='nsec'||mode==='ndoc'){await newPass(mode.slice(1),p,$('cur').value.trim());$('pinG').close();secSet=secSet||mode==='nsec';render();toast('حُفظت كلمة المرور')}
+    else{let c='';if(mode==='setup')c=await setup(p);else await signIn(mode,p);await opened();$('pinG').close();await setRole(ses.role);if(c){$('recC').textContent=c;$('recK').checked=false;$('recO').disabled=true;$('recG').showModal()}}}catch(x){bad(x.message||'لم تكتمل العملية')}$('pinO').disabled=false};
+$('recK').onchange=e=>{$('recO').disabled=!e.target.checked};$('recO').onclick=()=>{$('recC').textContent='';$('recG').close()};$('recG').oncancel=e=>e.preventDefault();
+let secSet=false;
+async function setRole(r){role=r;doctor=r==='doc';recs=[];$$('dialog[open]').forEach(d=>d.close());$('nav').hidden=!doctor;$('lock').hidden=!doctor;$('tot').hidden=!r;$('who').textContent=doctor?'واجهة د. علياء الشمري':r?'واجهة السكرتارية':'';$('lock').textContent='قفل';
+  if(!r){free();for(const k of['fiL','dxL','rec','day','stB','tot','old'])$(k).innerHTML='';$('rxOut').innerHTML='';for(const k of['reg','dx','st','rec','set'])$('v-'+k).hidden=true;$('v-login').hidden=false;loginText();return warn()}
+  $('v-login').hidden=true;await load();$('dxDay').value=$('pD').value=today();blank();show(doctor?'dx':'reg');bump();tick();pub().then(p=>{secSet=!!(p&&p.sec);if(role)render()}).catch(()=>{})}
+async function loginText(){const ok=CFG.apiKey&&DBU;$('lgB').hidden=!ok;$('lgN').hidden=true;$('lgT').textContent=ok?'من يستعمل هذا التاب؟':'ينقص ربط البرنامج بـ Firebase. ضعي الإعدادات في ملف config.js.';if(!ok)return;try{const p=await pub();if(!p){$('lgB').hidden=true;$('lgN').hidden=false;$('lgT').textContent='العيادة غير مجهّزة بعد. ابدئي من تابكِ أنتِ.'}}catch(e){if(e.code!=='net'){$('lgB').hidden=true;$('lgT').textContent='لم تُنشر القواعد في Firebase بعد. انسخي rules.json إلى Rules ثم اضغطي Publish.'}}}
+let idle;const bump=()=>{clearTimeout(idle);if(doctor)idle=setTimeout(endSession,2*36e5)};['pointerdown','keydown'].forEach(x=>addEventListener(x,bump));
+function show(v){view=v;for(const k of['reg','dx','st','rec','set'])$('v-'+k).hidden=k!==v;$$('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));render()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+function render(){if(!role)return;const t=today(),l=recs.filter(r=>r.date===t),S=a=>fmt(a.reduce((s,r)=>s+r.amount,0)),o=l.filter(r=>r.type==='surgery');years();showSeq();drawRx();warn();
+  $('tot').innerHTML=`<span>زيارات اليوم <b>${l.length}</b></span><span>العمليات <b>${o.length}</b></span><span>وارد اليوم <b class="n">${S(l)}</b> د.ع</span>`;
+  const n=l.filter(r=>!r.dx).length;$('pendN').textContent=doctor&&n?`(${n})`:'';
+  const d=$('date').value;$('dayT').textContent=d===t?'زيارات اليوم':'زيارات '+d;$('day').innerHTML=table(order(recs.filter(r=>r.date===d)),false);
+  if(doctor)$('secT').textContent=secSet?'كلمة مرور السكرتيرة محددة.':'حددي كلمة مرور السكرتيرة ليعمل تابها.';
+  if(view==='dx')renderDx();if(view==='st')renderSt();if(view==='rec')renderRec()}
+
+/* live updates, with a 30-second check in case the live line drops */
+let day0=today();
+async function tick(){if(!ses)return;if(day0!==today()){day0=today();$('dxDay').value=$('pD').value=day0;if(!editing)$('date').value=day0}
+  try{await flush();await sync();await listen()}catch(_){warn()}}
+setInterval(tick,30000);for(const x of['online','focus'])addEventListener(x,tick);document.addEventListener('visibilitychange',()=>document.hidden||tick());
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{idb=await iopen();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});await resume()}catch(_){if(!idb){$('v-login').hidden=false;$('lgB').hidden=true;$('lgT').textContent='هذا المتصفح لا يسمح بالحفظ. افتحي الرابط في Chrome، وليس في نافذة التصفح المتخفي.';return}ses=null}await setRole(ses?ses.role:null)})();
+})();
+</script>
+</body>
+</html>
